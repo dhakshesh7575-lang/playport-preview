@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayPort — Your Gateway to Every Game</title>
+  <meta name="description" content="PlayPort is the next-gen sports platform. Book turfs, courts & pools. Fill empty slots with verified players. Track your stats. Own your game." />
+  <meta property="og:title" content="PlayPort — Your Gateway to Every Game" />
+  <meta property="og:description" content="Book venues, fill slots, find your squad — all in one place." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ LOADING SCREEN ============ -->
+  <div id="loader" class="loader" aria-hidden="false">
+    <div class="loader__ring"></div>
+    <h1 class="loader__logo">Play<span>Port</span></h1>
+    <p class="loader__tag">Your Gateway to Every Game</p>
+    <div class="loader__bar"><div class="loader__fill" id="loaderFill"></div></div>
+    <button id="enterBtn" class="btn btn--glow">Launch PlayPort</button>
+  </div>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__logo">Play<span>Port</span></a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#sports">Sports</a>
+      <a href="#venues">Venues</a>
+      <a href="#squad">Squad Finder</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <div class="nav__actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>
+      </button>
+      <a href="#venues" class="btn btn--primary btn--sm">Book Now</a>
+      <button id="burger" class="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="hero__particles" id="particles"></div>
+      <div class="hero__gradient"></div>
+      <div class="hero__content">
+        <div class="hero__badge">Trusted by 50,000+ Players</div>
+        <h2 class="hero__title">Book. Play.<br/><span class="gradient-text">Dominate.</span></h2>
+        <p class="hero__sub">The all-in-one sports platform — book turfs, fill slots with skill-matched players, track your stats, and rise through the ranks.</p>
+        <div class="hero__cta">
+          <a href="#venues" class="btn btn--glow">Explore Venues</a>
+          <a href="#squad" class="btn btn--outline">Find Players</a>
+        </div>
+        <div class="hero__stats">
+          <div class="stat"><strong id="counterVenues">0</strong><span>Venues</span></div>
+          <div class="stat"><strong id="counterPlayers">0</strong><span>Players</span></div>
+          <div class="stat"><strong id="counterGames">0</strong><span>Games Played</span></div>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <div class="hero__phone">
+          <div class="phone__screen">
+            <div class="phone__header">
+              <span class="phone__time">9:41</span>
+              <span class="phone__app">PlayPort</span>
+            </div>
+            <div class="phone__card">
+              <div class="phone__sport">Football 5v5</div>
+              <div class="phone__venue">Striker's Arena, Koramangala</div>
+              <div class="phone__detail">Sun 7:00 PM · 2 slots left</div>
+              <div class="phone__price">₹400/head</div>
+              <div class="phone__slots">
+                <span class="ps filled"></span><span class="ps filled"></span><span class="ps filled"></span>
+                <span class="ps filled"></span><span class="ps filled"></span><span class="ps filled"></span>
+                <span class="ps filled"></span><span class="ps filled"></span>
+                <span class="ps empty"></span><span class="ps empty"></span>
+              </div>
+              <button class="phone__btn">Join Game</button>
+            </div>
+            <div class="phone__card phone__card--alt">
+              <div class="phone__sport">Badminton Doubles</div>
+              <div class="phone__venue">Smash Zone, Indiranagar</div>
+              <div class="phone__detail">Mon 6:30 AM · 1 slot left</div>
+              <div class="phone__price">₹200/head</div>
+              <button class="phone__btn">Join Game</button>
+            </div>
+          </div>
+        </div>
+        <div class="hero__glow"></div>
+      </div>
+    </section>
+
+    <!-- ============ SPORTS ============ -->
+    <section id="sports" class="section">
+      <div class="section__header">
+        <h3 class="section__title">Choose Your <span class="gradient-text">Arena</span></h3>
+        <p class="section__sub">8 sports. Hundreds of venues. One platform.</p>
+      </div>
+      <div class="sport-grid" id="sportGrid"></div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section id="how" class="section">
+      <div class="section__header">
+        <h3 class="section__title">How <span class="gradient-text">PlayPort</span> Works</h3>
+        <p class="section__sub">From booking to playing — in under 60 seconds.</p>
+      </div>
+      <div class="steps">
+        <div class="step glass">
+          <div class="step__num">01</div>
+          <h4>Pick Your Sport</h4>
+          <p>Choose from football, cricket, badminton, tennis, basketball, swimming, volleyball, or pickleball.</p>
+        </div>
+        <div class="step glass">
+          <div class="step__num">02</div>
+          <h4>Book a Venue</h4>
+          <p>Browse nearby venues with real-time availability, ratings, and transparent pricing.</p>
+        </div>
+        <div class="step glass">
+          <div class="step__num">03</div>
+          <h4>Fill Your Squad</h4>
+          <p>Need extra players? Our AI matches you with verified players at your skill level nearby.</p>
+        </div>
+        <div class="step glass">
+          <div class="step__num">04</div>
+          <h4>Play & Track</h4>
+          <p>Show up, play, and your stats update automatically. Climb the leaderboard.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VENUES ============ -->
+    <section id="venues" class="section">
+      <div class="section__header">
+        <h3 class="section__title">Trending <span class="gradient-text">Venues</span></h3>
+        <p class="section__sub">Top-rated spots near you — book instantly.</p>
+      </div>
+      <div class="venue-grid" id="venueGrid"></div>
+    </section>
+
+    <!-- ============ SQUAD FINDER ============ -->
+    <section id="squad" class="section">
+      <div class="section__header">
+        <h3 class="section__title">Squad <span class="gradient-text">Finder</span></h3>
+        <p class="section__sub">Never play with empty slots again. Fill your team in seconds.</p>
+      </div>
+      <div class="squad-demo">
+        <div class="squad-demo__left">
+          <div class="glass slotwidget">
+            <div class="slotwidget__header">
+              <h4>Sunday 7:00 PM · Football 5v5</h4>
+              <span class="slotwidget__badge" id="slotBadge">8/10 filled</span>
+            </div>
+            <div class="slots" id="slots"></div>
+            <div class="slotwidget__actions">
+              <button id="fillSlot" class="btn btn--glow btn--sm">Add Player</button>
+              <button id="resetSlots" class="btn btn--outline btn--sm">Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="squad-demo__right">
+          <div class="player-card glass" id="player1">
+            <img src="https://images.unsplash.com/photo-1541534407868-9334bda05996?q=80&w=600&auto=format&fit=crop" alt="Player" />
+            <div class="player-card__info">
+              <h4>Arjun K.</h4>
+              <p>Football · Intermediate · 1.2 km</p>
+              <div class="player-card__rating">
+                <span class="stars">★★★★★</span>
+                <span>4.9</span>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--sm">Invite</button>
+          </div>
+          <div class="player-card glass" id="player2">
+            <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?q=80&w=600&auto=format&fit=crop" alt="Player" />
+            <div class="player-card__info">
+              <h4>Priya S.</h4>
+              <p>Badminton · Advanced · 800 m</p>
+              <div class="player-card__rating">
+                <span class="stars">★★★★★</span>
+                <span>5.0</span>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--sm">Invite</button>
+          </div>
+          <div class="player-card glass" id="player3">
+            <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=600&auto=format&fit=crop" alt="Player" />
+            <div class="player-card__info">
+              <h4>Rahul M.</h4>
+              <p>Cricket · Beginner · 2.1 km</p>
+              <div class="player-card__rating">
+                <span class="stars">★★★★☆</span>
+                <span>4.7</span>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--sm">Invite</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LEADERBOARD ============ -->
+    <section id="leaderboard" class="section">
+      <div class="section__header">
+        <h3 class="section__title">City <span class="gradient-text">Leaderboard</span></h3>
+        <p class="section__sub">Play more, rank higher. Top players this month.</p>
+      </div>
+      <div class="glass leaderboard-table">
+        <div class="lb-row lb-row--header">
+          <span>#</span><span>Player</span><span>Sport</span><span>Games</span><span>Win %</span>
+        </div>
+        <div class="lb-row lb-row--gold">
+          <span>1</span><span>Vikram R.</span><span>Football</span><span>47</span><span>89%</span>
+        </div>
+        <div class="lb-row lb-row--silver">
+          <span>2</span><span>Ananya D.</span><span>Badminton</span><span>52</span><span>85%</span>
+        </div>
+        <div class="lb-row lb-row--bronze">
+          <span>3</span><span>Karthik S.</span><span>Cricket</span><span>38</span><span>82%</span>
+        </div>
+        <div class="lb-row">
+          <span>4</span><span>Priya S.</span><span>Tennis</span><span>29</span><span>79%</span>
+        </div>
+        <div class="lb-row">
+          <span>5</span><span>Rohit M.</span><span>Basketball</span><span>33</span><span>76%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRICING ============ -->
+    <section id="pricing" class="section">
+      <div class="section__header">
+        <h3 class="section__title">Simple <span class="gradient-text">Pricing</span></h3>
+        <p class="section__sub">Start free. Upgrade when you're ready.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card glass">
+          <h4>Free</h4>
+          <div class="pricing-card__price">₹0<span>/month</span></div>
+          <ul>
+            <li>Book up to 3 venues/month</li>
+            <li>Join open games</li>
+            <li>Basic player profile</li>
+            <li>Community feed access</li>
+          </ul>
+          <a href="#" class="btn btn--outline">Get Started</a>
+        </div>
+        <div class="pricing-card pricing-card--featured glass">
+          <div class="pricing-card__badge">Most Popular</div>
+          <h4>Pro</h4>
+          <div class="pricing-card__price">₹299<span>/month</span></div>
+          <ul>
+            <li>Unlimited bookings</li>
+            <li>Priority slot filling</li>
+            <li>Advanced stats & analytics</li>
+            <li>Squad management tools</li>
+            <li>No convenience fees</li>
+          </ul>
+          <a href="#" class="btn btn--glow">Go Pro</a>
+        </div>
+        <div class="pricing-card glass">
+          <h4>Team</h4>
+          <div class="pricing-card__price">₹799<span>/month</span></div>
+          <ul>
+            <li>Everything in Pro</li>
+            <li>Up to 25 team members</li>
+            <li>Team leaderboard & stats</li>
+            <li>Bulk booking discounts</li>
+            <li>Dedicated support</li>
+          </ul>
+          <a href="#" class="btn btn--outline">Contact Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE FEED ============ -->
+    <section id="feed" class="section">
+      <div class="section__header">
+        <h3 class="section__title">Live <span class="gradient-text">Feed</span></h3>
+      </div>
+      <div class="feed-ticker" id="feedTicker">
+        <div class="feed-item glass">
+          <span class="feed-dot"></span>
+          <span id="feedText">Arjun joined a football game in Koramangala · 2 min ago</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <h3 class="nav__logo">Play<span>Port</span></h3>
+        <p>Your Gateway to Every Game.</p>
+      </div>
+      <div class="footer__links">
+        <div>
+          <h5>Product</h5>
+          <a href="#sports">Sports</a>
+          <a href="#venues">Venues</a>
+          <a href="#squad">Squad Finder</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div>
+          <h5>Company</h5>
+          <a href="#">About</a>
+          <a href="#">Careers</a>
+          <a href="#">Blog</a>
+          <a href="#">Contact</a>
+        </div>
+        <div>
+          <h5>Legal</h5>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 PlayPort. Built by Dhakshesh & Sanjay.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram">IG</a>
+        <a href="#" aria-label="Twitter">X</a>
+        <a href="#" aria-label="LinkedIn">IN</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ VENUE DETAIL MODAL ============ -->
+  <div id="venueModal" class="venue-modal" aria-hidden="true">
+    <div class="venue-modal__inner" id="venueModalInner">
+      <!-- Header -->
+      <header class="venue-modal__header" id="venueModalHeader">
+        <button class="venue-modal__icon-btn" id="venueModalBack" aria-label="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="venue-modal__header-actions">
+          <button class="venue-modal__icon-btn" aria-label="Share">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          </button>
+          <button class="venue-modal__icon-btn" id="venueModalFav" aria-label="Save">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Image Carousel -->
+      <div class="venue-modal__carousel" id="venueCarousel">
+        <div class="venue-modal__carousel-track" id="venueCarouselTrack"></div>
+        <div class="venue-modal__carousel-gradient"></div>
+        <div class="venue-modal__carousel-counter" id="venueCarouselCounter">1 / 1</div>
+      </div>
+
+      <!-- Content Sheet -->
+      <div class="venue-modal__sheet">
+        <div class="venue-modal__drag-handle"></div>
+
+        <!-- Hero Info -->
+        <div class="venue-modal__info" id="venueModalInfo"></div>
+
+        <!-- Quick Chips -->
+        <div class="venue-modal__chips" id="venueModalChips"></div>
+
+        <!-- Tabs -->
+        <div class="venue-modal__tabs-bar" id="venueTabsBar">
+          <div class="venue-modal__tabs-track">
+            <button class="venue-modal__tab active" data-tab="overview">Overview</button>
+            <button class="venue-modal__tab" data-tab="amenities">Amenities</button>
+            <button class="venue-modal__tab" data-tab="slots">Slots</button>
+            <button class="venue-modal__tab" data-tab="reviews">Reviews</button>
+            <button class="venue-modal__tab" data-tab="location">Location</button>
+          </div>
+        </div>
+
+        <div class="venue-modal__tab-content" id="venueTabContent"></div>
+      </div>
+
+    </div>
+    <!-- Sticky Bottom Bar (outside the transformed inner so position:fixed works) -->
+    <div class="venue-modal__bottom-bar" id="venueBottomBar"></div>
+  </div>
+
+  <!-- Booking Page Overlay -->
+  <div class="booking-page" id="bookingPage">
+    <div class="booking-page__inner" id="bookingPageInner">
+      <div class="booking-page__content" id="bookingPageContent"></div>
+    </div>
+  </div>
+  <div class="bp-confirm-bar" id="bpConfirmBar"></div>
+
+  <canvas id="confetti"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
